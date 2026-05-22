@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-lang-key="drop2">Дроп 2</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header visible">
+        <div class="navbar">
+            <div class="logo-wrapper">
+                <div class="logo">TENGRI</div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" data-lang-key="home">Главная</a></li>
+                <li><a href="#" onclick="openDrops(); return false;" data-lang-key="drops">Дропы</a></li>
+                <li><a href="#" onclick="openCart(); return false;" data-lang-key="cart">Корзина</a></li>
+                <li><a href="#" onclick="openMenu(); return false;" data-lang-key="menu">Меню</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="drop-banner">
+        <div class="banner-text">
+            <h1 class="drop-label">D2</h1>
+        </div>
+        <img src="7.jpg" alt="Drop 2 Banner">
+    </section>
+
+    <section class="products">
+        <div class="product-gallery">
+            <div class="product-item" onclick="window.location.href='product.html?id=2'">
+                <img src="ф3.jfif" alt="T-Shirt 2">
+                <h3 data-lang-key="tshirt2_title">Графическая футболка Тенгри</h3>
+                <p data-lang-key="tshirt2_desc">Футболка вдохновлена Хан-Тенгри — величественной горой, по легендам являвшейся пристанищем духа неба Тенгри. Говорят, на её вершине, где встречаются небо и земля, восседает великий дух.</p>
+                <span class="price">$34.99</span>
+                <button onclick="addToCart('Graphic Tengri Tee', 34.99, event)" data-lang-key="add_to_cart">Добавить в корзину</button>
+            </div>
+        </div>
+    </section>
+
+    <div id="sideMenu" class="side-panel">
+        <a href="#" class="closebtn" onclick="closeMenu(); return false;">&rarr;</a>
+        <h2 data-lang-key="menu">Меню</h2>
+        <a href="register.html" data-lang-key="sign_up">Регистрация / Вход</a>
+        <a href="#" data-lang-key="link_card">Привязать карту</a>
+        <div class="menu-option">
+            <label data-lang-key="change_language">Сменить язык</label>
+            <select id="language" onchange="changeLanguage(this.value)">
+                <option value="ru">Русский</option>
+                <option value="en">English</option>
+            </select>
+        </div>
+        <div class="menu-option">
+            <label data-lang-key="region">Регион</label>
+            <select id="region" onchange="changeRegion(this.value)">
+                <option value="RU">Россия</option>
+                <option value="US">USA</option>
+            </select>
+        </div>
+    </div>
+
+    <div id="cartPanel" class="side-panel cart-panel">
+        <a href="#" class="closebtn" onclick="closeCart(); return false;">&rarr;</a>
+        <h2 data-lang-key="cart">Корзина</h2>
+        <ul id="cartItems"></ul>
+        <p id="cartTotal" data-lang-key="total">Итого: $0.00</p>
+        <button onclick="proceedToPayment()" data-lang-key="proceed_to_payment">Перейти к оплате</button>
+    </div>
+
+    <div id="dropsPanel" class="side-panel">
+        <a href="#" class="closebtn" onclick="closeDrops(); return false;">&rarr;</a>
+        <h2 data-lang-key="drops">Дропы</h2>
+        <a href="all_drops.html" data-lang-key="all_things">Все товары</a>
+        <a href="drop1.html" data-lang-key="drop1">Дроп 1</a>
+        <a href="drop2.html" data-lang-key="drop2">Дроп 2</a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

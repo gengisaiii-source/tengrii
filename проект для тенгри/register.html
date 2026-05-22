@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-lang-key="register_title">Регистрация / Вход</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header" style="top: 0;">
+        <div class="navbar">
+            <div class="logo-wrapper">
+                <div class="logo" id="navLogo" style="opacity: 1;">TENGRI</div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" data-lang-key="home">Главная</a></li>
+                <li><a href="#" onclick="openDrops(); return false;" data-lang-key="drops">Дропы</a></li>
+                <li><a href="#" onclick="openCart(); return false;" data-lang-key="cart">Корзина</a></li>
+                <li><a href="#" onclick="openMenu(); return false;" data-lang-key="menu">Меню</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="register-section">
+        <h2 data-lang-key="register_title">Регистрация / Вход</h2>
+        <form id="registerForm">
+            <div class="form-group">
+                <input type="text" id="name" data-lang-key="name_placeholder" placeholder="Введите имя" required>
+            </div>
+            <div class="form-group">
+                <input type="email" id="email" data-lang-key="email_placeholder" placeholder="Введите email" required>
+            </div>
+            <div class="form-group">
+                <input type="password" id="password" data-lang-key="password_placeholder" placeholder="Введите пароль" required>
+            </div>
+            <button type="submit" data-lang-key="register_button">Регистрация</button>
+            <button type="button" onclick="login()" data-lang-key="login_button">Вход</button>
+        </form>
+
+        <div class="benefits-grid">
+            <div class="benefit-text">
+                <h3 data-lang-key="benefit1_title">Быстрая доставка</h3>
+                <p data-lang-key="benefit1_desc">Доставка по всему миру за 3-5 дней.</p>
+            </div>
+            <div class="benefit-text">
+                <h3 data-lang-key="benefit2_title">Качественные материалы</h3>
+                <p data-lang-key="benefit2_desc">Экологичные и прочные ткани для комфорта.</p>
+            </div>
+            <div class="benefit-text">
+                <h3 data-lang-key="benefit3_title">Легкий возврат</h3>
+                <p data-lang-key="benefit3_desc">30 дней на возврат без вопросов.</p>
+            </div>
+        </div>
+    </section>
+
+    <div id="sideMenu" class="side-panel">
+        <a href="#" class="closebtn" onclick="closeMenu(); return false;">&rarr;</a>
+        <h2 data-lang-key="menu">Меню</h2>
+        <a href="register.html" data-lang-key="sign_up">Регистрация / Вход</a>
+        <a href="#" data-lang-key="link_card">Привязать карту</a>
+        <div class="menu-option">
+            <label data-lang-key="change_language">Сменить язык</label>
+            <select id="language" onchange="changeLanguage(this.value)">
+                <option value="ru">Русский</option>
+                <option value="en">English</option>
+            </select>
+        </div>
+        <div class="menu-option">
+            <label data-lang-key="region">Регион</label>
+            <select id="region" onchange="changeRegion(this.value)">
+                <option value="RU">Россия</option>
+                <option value="US">USA</option>
+            </select>
+        </div>
+    </div>
+
+    <div id="cartPanel" class="side-panel cart-panel">
+        <a href="#" class="closebtn" onclick="closeCart(); return false;">&rarr;</a>
+        <h2 data-lang-key="cart">Корзина</h2>
+        <ul id="cartItems"></ul>
+        <p id="cartTotal" data-lang-key="total">Итого: $0.00</p>
+        <button onclick="proceedToPayment()" class="proceed-button" data-lang-key="proceed_to_payment">Перейти к оплате</button>
+    </div>
+
+    <div id="dropsPanel" class="side-panel">
+        <a href="#" class="closebtn" onclick="closeDrops(); return false;">&rarr;</a>
+        <h2 data-lang-key="drops">Дропы</h2>
+        <a href="all_drops.html" data-lang-key="all_things">Все товары</a>
+        <a href="drop1.html" data-lang-key="drop1">Дроп 1</a>
+        <a href="drop2.html" data-lang-key="drop2">Дроп 2</a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

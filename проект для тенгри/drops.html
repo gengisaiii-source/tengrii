@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-lang-key="drops">Дропы</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="navbar">
+            <div class="logo">TENGRI</div>
+            <ul class="nav-links">
+                <li><a href="index.html" data-lang-key="home">Главная</a></li>
+                <li><a href="#" data-lang-key="drops">Дропы</a></li>
+                <li><a href="#" onclick="openCart()" data-lang-key="cart">Корзина</a></li>
+                <li><a href="#" onclick="openMenu()" data-lang-key="menu">Меню</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section id="all-things" class="drops-section">
+        <h2 data-lang-key="all_things">Все товары</h2>
+        <div class="product-gallery">
+            <div class="product-item" onclick="window.location.href='product.html?id=1'">
+                <img src="tshirt1.jpg" alt="T-Shirt 1">
+                <h3 data-lang-key="tshirt1_title">Классическая футболка Тенгри</h3>
+                <p data-lang-key="tshirt1_desc">Удобная хлопковая футболка с логотипом Тенгри.</p>
+                <span class="price">$29.99</span>
+                <button onclick="addToCart('Classic Tengri Tee', 29.99, event)" data-lang-key="add_to_cart">Добавить в корзину</button>
+            </div>
+            <div class="product-item" onclick="window.location.href='product.html?id=2'">
+                <img src="tshirt2.jpg" alt="T-Shirt 2">
+                <h3 data-lang-key="tshirt2_title">Графическая футболка Тенгри</h3>
+                <p data-lang-key="tshirt2_desc">Стильный графический принт на премиальной ткани.</p>
+                <span class="price">$34.99</span>
+                <button onclick="addToCart('Graphic Tengri Tee', 34.99, event)" data-lang-key="add_to_cart">Добавить в корзину</button>
+            </div>
+            <div class="product-item" onclick="window.location.href='product.html?id=3'">
+                <img src="tshirt3.jpg" alt="T-Shirt 3">
+                <h3 data-lang-key="tshirt3_title">Оверсайз футболка Тенгри</h3>
+                <p data-lang-key="tshirt3_desc">Оверсайз крой для уличного вайба.</p>
+                <span class="price">$39.99</span>
+                <button onclick="addToCart('Oversized Tengri Tee', 39.99, event)" data-lang-key="add_to_cart">Добавить в корзину</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="drop1" class="drops-section">
+        <h2 data-lang-key="drop1">Дроп 1</h2>
+        <div class="product-gallery">
+            <div class="product-item" onclick="window.location.href='product.html?id=1'">
+                <img src="tshirt1.jpg" alt="T-Shirt 1">
+                <h3 data-lang-key="tshirt1_title">Классическая футболка Тенгри</h3>
+                <p data-lang-key="tshirt1_desc">Удобная хлопковая футболка с логотипом Тенгри.</p>
+                <span class="price">$29.99</span>
+                <button onclick="addToCart('Classic Tengri Tee', 29.99, event)" data-lang-key="add_to_cart">Добавить в корзину</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="drop2" class="drops-section">
+        <h2 data-lang-key="drop2">Дроп 2</h2>
+        <div class="product-gallery">
+            <div class="product-item" onclick="window.location.href='product.html?id=2'">
+                <img src="tshirt2.jpg" alt="T-Shirt 2">
+                <h3 data-lang-key="tshirt2_title">Графическая футболка Тенгри</h3>
+                <p data-lang-key="tshirt2_desc">Стильный графический принт на премиальной ткани.</p>
+                <span class="price">$34.99</span>
+                <button onclick="addToCart('Graphic Tengri Tee', 34.99, event)" data-lang-key="add_to_cart">Добавить в корзину</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Side Menu -->
+    <div id="sideMenu" class="side-panel">
+        <a href="#" class="closebtn" onclick="closeMenu()">&times;</a>
+        <h2 data-lang-key="menu">Меню</h2>
+        <a href="register.html" data-lang-key="sign_up">Регистрация / Вход</a>
+        <a href="#" data-lang-key="link_card">Привязать карту</a>
+        <div>
+            <label for="language" data-lang-key="change_language">Сменить язык:</label>
+            <select id="language" onchange="changeLanguage(this.value)">
+                <option value="en">English</option>
+                <option value="ru">Русский</option>
+            </select>
+        </div>
+        <div>
+            <label for="region" data-lang-key="region">Регион:</label>
+            <select id="region">
+                <option>Россия</option>
+                <option>США</option>
+                <option>Европа</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Cart Panel -->
+    <div id="cartPanel" class="side-panel">
+        <a href="#" class="closebtn" onclick="closeCart()">&times;</a>
+        <h2 data-lang-key="cart">Корзина</h2>
+        <ul id="cartItems"></ul>
+        <p id="cartTotal" data-lang-key="total">Итого: $0.00</p>
+        <button onclick="window.location.href='payment.html'" data-lang-key="proceed_to_payment">Перейти к оплате</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
